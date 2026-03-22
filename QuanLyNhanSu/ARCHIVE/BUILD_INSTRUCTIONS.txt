@@ -1,0 +1,106 @@
+═══════════════════════════════════════════════════════════════════
+  HƯỚNG DẪN BUILD PROJECT - TẠO FILE JAR
+═══════════════════════════════════════════════════════════════════
+
+⚠️ QUAN TRỌNG: Thư mục dist/ chỉ xuất hiện SAU KHI build!
+
+═══════════════════════════════════════════════════════════════════
+  BƯỚC 1: BUILD PROJECT TRONG NETBEANS
+═══════════════════════════════════════════════════════════════════
+
+1. Mở NetBeans
+2. Tìm project "QLNSTL" ở tab Projects (bên trái)
+3. CHUỘT PHẢI vào "QLNSTL"
+4. Chọn "Clean and Build" (hoặc nhấn Shift + F11)
+5. Đợi build xong (xem tab Output ở dưới)
+
+KẾT QUẢ MỤC TIÊU:
+  Tab Output hiển thị: "BUILD SUCCESSFUL (total time: X seconds)"
+
+═══════════════════════════════════════════════════════════════════
+  BƯỚC 2: XEM KẾT QUẢ
+═══════════════════════════════════════════════════════════════════
+
+SAU KHI BUILD, thư mục dist/ sẽ XUẤT HIỆN:
+
+  ARCHIVE/
+    ├── dist/                           ← MỚI TẠO
+    │   ├── QuanLyNhanSu-1.0.jar       ← File JAR chính
+    │   ├── lib/                        ← Thư viện
+    │   │   ├── sqljdbc42.jar
+    │   │   ├── jasperreports-5.0.1.jar
+    │   │   └── ... (20-30 file .jar)
+    │   └── README.TXT                  ← Hướng dẫn chạy
+    ├── build/                          ← File .class
+    └── src/                            ← Source code
+
+═══════════════════════════════════════════════════════════════════
+  CÁCH XEM THỦ MỤC dist/ TRONG NETBEANS
+═══════════════════════════════════════════════════════════════════
+
+CÁCH 1: Chuyển sang tab "Files" (bên trái)
+  - Tab "Projects" → Chỉ hiển thị source code
+  - Tab "Files"    → Hiển thị TẤT CẢ file/folder thực tế
+
+CÁCH 2: Mở Windows Explorer
+  - Duyệt đến: D:\QuanLyNhanSu\QuanLyNhanSu\ARCHIVE
+  - Xem thư mục dist/
+
+═══════════════════════════════════════════════════════════════════
+  BƯỚC 3: CHẠY THỬ FILE JAR
+═══════════════════════════════════════════════════════════════════
+
+Cách 1: Trong NetBeans
+  - Nhấn F6 (Run)
+  - Hoặc chuột phải project → Run
+
+Cách 2: Từ file JAR
+  - Mở Command Prompt
+  - cd D:\QuanLyNhanSu\QuanLyNhanSu\ARCHIVE\dist
+  - java -jar QuanLyNhanSu-1.0.jar
+
+Cách 3: Double-click file run.bat (trong thư mục dist/)
+
+═══════════════════════════════════════════════════════════════════
+  XỬ LÝ LỖI KHI BUILD
+═══════════════════════════════════════════════════════════════════
+
+LỖI: "BUILD FAILED - Cannot find symbol"
+  → Có lỗi compile trong source code
+  → Kiểm tra tab Output để xem file nào bị lỗi
+  → Sửa lỗi và build lại
+
+LỖI: "BUILD FAILED - Missing library"
+  → Thiếu thư viện trong thư mục lib/
+  → Kiểm tra file nbproject/project.properties
+  → Đảm bảo tất cả .jar trong lib/ đều có
+
+LỖI: NetBeans không tìm thấy JDK
+  → Tools → Java Platforms
+  → Add Platform → Chọn đường dẫn JDK
+  → Build lại
+
+═══════════════════════════════════════════════════════════════════
+  SAU KHI BUILD THÀNH CÔNG
+═══════════════════════════════════════════════════════════════════
+
+✅ Thư mục dist/ đã được tạo
+✅ File QuanLyNhanSu-1.0.jar đã sẵn sàng
+✅ Có thể chạy ứng dụng
+✅ Có thể đóng gói để triển khai
+
+ĐÓNG GÓI ĐỂ TRIỂN KHAI:
+  1. Copy toàn bộ thư mục dist/
+  2. Đổi tên → QuanLyNhanSu_v1.0
+  3. Nén thành ZIP
+  4. Gửi cho người dùng
+
+═══════════════════════════════════════════════════════════════════
+  GHI CHÚ
+═══════════════════════════════════════════════════════════════════
+
+- Mỗi lần sửa code, PHẢI build lại để cập nhật file JAR
+- Clean and Build = Xóa build cũ + Build mới (an toàn hơn)
+- Build = Chỉ build những file thay đổi (nhanh hơn)
+
+═══════════════════════════════════════════════════════════════════

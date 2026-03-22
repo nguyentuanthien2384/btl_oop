@@ -1,0 +1,139 @@
+╔════════════════════════════════════════════════════════════════╗
+║     HƯỚNG DẪN BUILD FILE JAR                                   ║
+║     QuanLyNhanSu-1.0.jar                                       ║
+╚════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════
+  CÁCH 1: BUILD VỚI NETBEANS (ĐƠN GIẢN - KHUYÊN DÙNG)
+═══════════════════════════════════════════════════════════════════
+
+BƯỚC 1: Clean và Build project
+  1. Mở project trong NetBeans
+  2. Chuột phải vào project → "Clean and Build" (Shift + F11)
+  3. Chờ build hoàn tất (khoảng 10-30 giây)
+
+BƯỚC 2: Kiểm tra kết quả
+  File JAR được tạo tại:
+    dist/QuanLyNhanSu-1.0.jar  ← File chính (~5-10 MB)
+    dist/lib/                   ← Thư viện (~20-30 MB)
+
+BƯỚC 3: Test chạy
+  cd dist
+  java -jar QuanLyNhanSu-1.0.jar
+
+  Hoặc double-click: run.bat
+
+BƯỚC 4: Đóng gói để gửi
+  1. Copy toàn bộ thư mục "dist/"
+  2. Đổi tên thành "QuanLyNhanSu_v1.0"
+  3. Nén thành ZIP
+  4. File ZIP này có thể gửi cho người dùng
+
+═══════════════════════════════════════════════════════════════════
+  CÁCH 2: BUILD VỚI MAVEN (NÂNG CAO)
+═══════════════════════════════════════════════════════════════════
+
+YÊU CẦU:
+  - Cài đặt Maven: https://maven.apache.org/download.cgi
+  - Add Maven vào PATH
+
+BƯỚC 1: Chuyển sang Maven
+  1. Đổi tên file "pom.xml.template" → "pom.xml"
+  2. Mở Terminal/CMD trong thư mục project
+  3. Chạy: mvn clean package
+
+BƯỚC 2: Lấy file JAR
+  File JAR được tạo tại:
+    target/QuanLyNhanSu-1.0-SNAPSHOT.jar  ← File ALL-IN-ONE
+
+  LƯU Ý: File này chứa TẤT CẢ thư viện bên trong (jar-with-dependencies)
+         Kích thước sẽ lớn hơn (~30-40 MB) nhưng chỉ cần 1 file duy nhất!
+
+BƯỚC 3: Chạy
+  java -jar target/QuanLyNhanSu-1.0-SNAPSHOT.jar
+
+BƯỚC 4: Đóng gói
+  - Chỉ cần copy file JAR này
+  - Không cần thư mục lib/
+  - Nhỏ gọn và dễ triển khai
+
+═══════════════════════════════════════════════════════════════════
+  SO SÁNH 2 CÁCH
+═══════════════════════════════════════════════════════════════════
+
+┌─────────────────┬─────────────────────┬──────────────────────┐
+│ Tiêu chí        │ NetBeans (Ant)      │ Maven                │
+├─────────────────┼─────────────────────┼──────────────────────┤
+│ File JAR        │ QuanLyNhanSu-1.0.jar│ QuanLyNhanSu-1.0-    │
+│                 │                     │ SNAPSHOT.jar         │
+├─────────────────┼─────────────────────┼──────────────────────┤
+│ Kích thước JAR  │ ~5-10 MB            │ ~30-40 MB            │
+├─────────────────┼─────────────────────┼──────────────────────┤
+│ Thư viện        │ Cần thư mục lib/    │ Tất cả trong JAR     │
+├─────────────────┼─────────────────────┼──────────────────────┤
+│ Triển khai      │ 2 file (JAR + lib/) │ 1 file JAR duy nhất  │
+├─────────────────┼─────────────────────┼──────────────────────┤
+│ Độ phức tạp     │ Đơn giản            │ Cần cài Maven        │
+├─────────────────┼─────────────────────┼──────────────────────┤
+│ Khuyến nghị     │ ✅ Dùng ngay        │ Nếu muốn tiện hơn    │
+└─────────────────┴─────────────────────┴──────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+  CÁCH 3: TẠO EXECUTABLE (.EXE) - CHUYÊN NGHIỆP NHẤT
+═══════════════════════════════════════════════════════════════════
+
+Dùng Launch4j để tạo file .exe từ JAR:
+
+BƯỚC 1: Tải Launch4j
+  https://launch4j.sourceforge.net/
+
+BƯỚC 2: Cấu hình
+  - JAR file: dist/QuanLyNhanSu-1.0.jar
+  - Output file: QuanLyNhanSu.exe
+  - Min JRE version: 1.8.0
+  - Icon: (Tùy chọn) Chọn file .ico
+
+BƯỚC 3: Build
+  Nhấn "Build wrapper" → Tạo file .exe
+
+LỢI ÍCH:
+  ✅ Người dùng chỉ cần double-click .exe
+  ✅ Tự động kiểm tra Java đã cài chưa
+  ✅ Giao diện chuyên nghiệp hơn
+  ✅ Có thể đặt icon riêng
+
+═══════════════════════════════════════════════════════════════════
+  KẾT LUẬN
+═══════════════════════════════════════════════════════════════════
+
+KHUYẾN NGHỊ:
+
+1. Để PHÁT TRIỂN:
+   → Dùng NetBeans như hiện tại
+
+2. Để TRIỂN KHAI NHANH:
+   → Build với NetBeans → Copy dist/ → Nén ZIP
+
+3. Để TRIỂN KHAI CHUYÊN NGHIỆP:
+   → Dùng Maven tạo JAR all-in-one
+   → Hoặc dùng Launch4j tạo .exe
+
+═══════════════════════════════════════════════════════════════════
+
+Câu hỏi thường gặp:
+
+Q: Sao file JAR không chạy được?
+A: Kiểm tra:
+   - Java đã cài chưa: java -version
+   - Thư mục lib/ có đầy đủ không
+   - Database đã tạo chưa
+
+Q: Làm sao để thay đổi version?
+A: Sửa file nbproject/project.properties:
+   dist.jar=${dist.dir}/QuanLyNhanSu-2.0.jar
+
+Q: File JAR quá lớn?
+A: Bình thường! Vì chứa nhiều thư viện (JasperReports, JDBC...)
+   Nếu muốn nhỏ hơn, dùng ProGuard để minify
+
+═══════════════════════════════════════════════════════════════════

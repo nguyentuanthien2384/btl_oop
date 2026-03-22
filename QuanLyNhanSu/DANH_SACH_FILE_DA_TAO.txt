@@ -1,0 +1,94 @@
+================================================================================
+DANH SÁCH CÁC FILE ĐÃ TẠO CHO HỆ THỐNG QUẢN LÝ NHÂN SỰ CỬA HÀNG
+================================================================================
+
+I. DATABASE
+-----------
+✓ store_hr_management.sql              - Script tạo database và các bảng
+
+II. ENTITY CLASSES (Trong ARCHIVE/src/ENTITY/)
+-----------
+✓ CuaHang.java                         - Entity cửa hàng
+✓ CaLamViec.java                       - Entity ca làm việc
+✓ NhanVienCuaHang.java                 - Entity nhân viên cửa hàng
+✓ ChamCongCuaHang.java                 - Entity chấm công
+✓ LuongThangCuaHang.java               - Entity lương tháng
+✓ HoaHong.java                         - Entity hoa hồng
+✓ BangLuongCuaHang.java                - Entity bảng lương
+
+III. DAO CLASSES (Trong ARCHIVE/src/DAO/)
+-----------
+✓ CuaHangDAO.java                      - DAO cửa hàng
+✓ CaLamViecDAO.java                    - DAO ca làm việc
+✓ NhanVienCuaHangDAO.java              - DAO nhân viên cửa hàng
+✓ ChamCongCuaHangDAO.java              - DAO chấm công
+✓ BangLuongCuaHangDAO.java             - DAO bảng lương
+✓ HoaHongDAO.java                      - DAO hoa hồng
+✓ BoPhanCuaHangDAO.java                - DAO bộ phận (cho cửa hàng)
+✓ BaoHiemCuaHangDAO.java               - DAO bảo hiểm (cho cửa hàng)
+✓ DBConnection.java                    - Lớp quản lý kết nối database tập trung
+
+IV. BUS CLASSES (Trong ARCHIVE/src/BUS/)
+-----------
+✓ CuaHangBUS.java                      - BUS cửa hàng
+✓ CaLamViecBUS.java                    - BUS ca làm việc
+✓ NhanVienCuaHangBUS.java              - BUS nhân viên cửa hàng
+✓ ChamCongCuaHangBUS.java              - BUS chấm công
+✓ BangLuongCuaHangBUS.java             - BUS bảng lương
+✓ HoaHongBUS.java                      - BUS hoa hồng
+✓ BoPhanCuaHangBUS.java                - BUS bộ phận (cho cửa hàng)
+✓ BaoHiemCuaHangBUS.java               - BUS bảo hiểm (cho cửa hàng)
+
+V. DOCUMENTATION
+-----------
+✓ README_CUA_HANG.md                   - Tài liệu tổng quan về hệ thống
+✓ HUONG_DAN_SU_DUNG.md                 - Hướng dẫn sử dụng chi tiết
+✓ DANH_SACH_FILE_DA_TAO.txt            - File này (danh sách các file đã tạo)
+
+================================================================================
+TỔNG KẾT
+================================================================================
+- Tổng số file Entity:        7
+- Tổng số file DAO:           9 (bao gồm DBConnection)
+- Tổng số file BUS:           8
+- Tổng số file Documentation: 3
+- Tổng số file Database:      1
+
+TỔNG CỘNG: 28 files
+
+================================================================================
+CÁC FILE UI CẦN TẠO (Chưa tạo - Có thể tham khảo form cũ)
+================================================================================
+□ frmCuaHang.java/.form                 - Form quản lý cửa hàng
+□ frmBoPhanCuaHang.java/.form           - Form quản lý bộ phận (có thể dùng lại form cũ)
+□ frmCaLamViec.java/.form               - Form quản lý ca làm việc
+□ frmNhanVienCuaHang.java/.form         - Form quản lý nhân viên (cập nhật từ form cũ)
+□ frmChamCong.java/.form                - Form chấm công
+□ frmBangLuong.java/.form               - Form quản lý bảng lương
+□ frmLuongThang.java/.form              - Form tính lương tháng
+□ frmHoaHong.java/.form                 - Form quản lý hoa hồng
+□ frmBaoHiemCuaHang.java/.form          - Form quản lý bảo hiểm (có thể dùng lại form cũ)
+□ frmBaoCao.java/.form                  - Form báo cáo tổng hợp
+□ frmMain.java/.form                    - Form chính (cần cập nhật menu)
+
+================================================================================
+GHI CHÚ
+================================================================================
+1. Tất cả các file DAO đang sử dụng connection string trực tiếp.
+   Có thể cập nhật để sử dụng DBConnection.getConnection() để quản lý tập trung.
+
+2. Database mặc định: QLNS_CuaHang
+   Server: localhost:1433
+   Username: sa
+   Password: 123456
+
+3. Các file cũ trong dự án vẫn giữ nguyên, không bị ảnh hưởng.
+
+4. Để sử dụng hệ thống mới:
+   - Chạy file store_hr_management.sql để tạo database
+   - Cập nhật connection string nếu cần (hoặc dùng DBConnection)
+   - Tạo các form UI cần thiết
+   - Test các chức năng
+
+================================================================================
+

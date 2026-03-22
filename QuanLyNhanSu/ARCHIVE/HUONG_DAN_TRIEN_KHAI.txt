@@ -1,0 +1,213 @@
+╔════════════════════════════════════════════════════════════════╗
+║     HƯỚNG DẪN ĐÓNG GÓI VÀ TRIỂN KHAI ỨNG DỤNG                  ║
+║     QUẢN LÝ NHÂN SỰ - QUẢN LÝ CỬA HÀNG                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════
+  PHẦN 1: ĐÓNG GÓI ỨNG DỤNG (Trên máy phát triển)
+═══════════════════════════════════════════════════════════════════
+
+BƯỚC 1: Build project trong NetBeans
+  1. Mở project trong NetBeans
+  2. Chuột phải vào project → "Clean and Build" (Shift + F11)
+  3. Chờ build hoàn tất
+
+BƯỚC 2: Kiểm tra kết quả
+  Sau khi build, NetBeans tạo thư mục "dist/" có cấu trúc:
+  
+  dist/
+    ├── QLNSTL.jar          ← File chính của ứng dụng
+    ├── lib/                ← Thư mục chứa tất cả thư viện
+    │   ├── sqljdbc42.jar
+    │   ├── jasperreports-5.0.1.jar
+    │   ├── jcalendar-1.2.2.jar
+    │   └── ... (các file .jar khác)
+    ├── run.bat             ← File chạy nhanh
+    ├── config.txt          ← Hướng dẫn cấu hình
+    └── README.TXT          ← NetBeans tự tạo
+
+BƯỚC 3: Chuẩn bị gói cài đặt
+  1. Copy toàn bộ thư mục "dist/" sang thư mục mới
+  2. Đổi tên thành "QuanLyNhanSu_v1.0"
+  3. Nén thành file ZIP hoặc RAR
+  4. Gửi file nén này cho người dùng
+
+═══════════════════════════════════════════════════════════════════
+  PHẦN 2: CÀI ĐẶT TRÊN MÁY MỚI
+═══════════════════════════════════════════════════════════════════
+
+BƯỚC 1: Yêu cầu hệ thống
+  ✓ Java Runtime Environment (JRE) 8 trở lên
+    → Tải tại: https://www.java.com/download
+  
+  ✓ SQL Server 2012 trở lên
+    → Tải SQL Server Express: 
+       https://www.microsoft.com/sql-server/sql-server-downloads
+  
+  ✓ SQL Server Management Studio (SSMS) - Khuyến nghị
+    → Tải tại: https://aka.ms/ssmsfullsetup
+
+BƯỚC 2: Giải nén và đặt ứng dụng
+  1. Giải nén file ZIP
+  2. Copy thư mục vào vị trí mong muốn
+     Ví dụ: C:\Program Files\QuanLyNhanSu\
+  3. QUAN TRỌNG: Đảm bảo cấu trúc thư mục:
+     QuanLyNhanSu/
+       ├── QLNSTL.jar
+       ├── lib/           ← Thư mục này PHẢI có
+       └── run.bat
+
+BƯỚC 3: Cài đặt và cấu hình SQL Server
+  1. Cài đặt SQL Server Express
+  2. Trong quá trình cài đặt:
+     - Chọn "SQL Server and Windows Authentication mode"
+     - Đặt password cho user "sa"
+  3. Kích hoạt TCP/IP:
+     - Mở "SQL Server Configuration Manager"
+     - SQL Server Network Configuration → Protocols for SQLEXPRESS
+     - Enable "TCP/IP"
+     - Restart SQL Server service
+
+BƯỚC 4: Tạo database
+  1. Mở SQL Server Management Studio (SSMS)
+  2. Kết nối: localhost\SQLEXPRESS (hoặc localhost)
+  3. Tạo 2 database:
+     - QLNS_CuaHang
+     - QLNS
+  4. Chạy script SQL để tạo bảng và dữ liệu mẫu (nếu có)
+
+BƯỚC 5: Cấu hình kết nối database
+  QUAN TRỌNG: Cần rebuild sau khi thay đổi!
+  
+  A. Nếu server khác localhost:
+     1. Mở project trong NetBeans (cần mã nguồn)
+     2. Mở file: src\DAO\DBConnection.java
+     3. Sửa dòng 21: 
+        private static final String SERVER = "TEN_MAY_SERVER";
+     4. Clean and Build lại project
+     5. Copy lại thư mục dist/
+  
+  B. Nếu password khác:
+     1. Mở file: src\DAO\DBConnection.java
+     2. Sửa dòng 26:
+        private static final String PASSWORD = "MAT_KHAU_MOI";
+     3. Clean and Build lại project
+     4. Copy lại thư mục dist/
+
+BƯỚC 6: Chạy ứng dụng
+  CÁCH 1: Double-click vào "run.bat"
+  
+  CÁCH 2: Từ Command Prompt
+    cd "C:\Program Files\QuanLyNhanSu"
+    java -jar QLNSTL.jar
+  
+  CÁCH 3: Double-click trực tiếp vào "QLNSTL.jar"
+    (Chỉ hoạt động nếu đã cài đặt Java)
+
+═══════════════════════════════════════════════════════════════════
+  PHẦN 3: XỬ LÝ LỖI THƯỜNG GẶP
+═══════════════════════════════════════════════════════════════════
+
+LỖI 1: "Không tìm thấy hoặc không thể tải lớp chính UI.frmDangNhap"
+  NGUYÊN NHÂN: Thiếu thư mục lib/ hoặc sai cấu trúc
+  CÁCH FIX:
+    - Đảm bảo thư mục "lib/" nằm cùng cấp với QLNSTL.jar
+    - Copy lại toàn bộ từ thư mục dist/ gốc
+
+LỖI 2: "Lỗi kết nối database QLNS_CuaHang"
+  NGUYÊN NHÂN: SQL Server chưa chạy hoặc cấu hình sai
+  CÁCH FIX:
+    1. Kiểm tra SQL Server đang chạy:
+       - Services → SQL Server (SQLEXPRESS) → Start
+    2. Kiểm tra tên instance:
+       - Nếu dùng instance: localhost\SQLEXPRESS
+       - Sửa SERVER trong DBConnection.java thành "localhost\\SQLEXPRESS"
+    3. Kiểm tra firewall
+    4. Kiểm tra username/password
+
+LỖI 3: "Không tìm thấy SQL Server Driver"
+  NGUYÊN NHÂN: Thiếu file sqljdbc42.jar trong thư mục lib/
+  CÁCH FIX:
+    - Kiểm tra file lib/sqljdbc42.jar có tồn tại không
+    - Copy lại từ thư mục dist/lib/ gốc
+
+LỖI 4: "java không được nhận dạng là lệnh nội bộ..."
+  NGUYÊN NHÂN: Chưa cài đặt Java hoặc chưa set PATH
+  CÁCH FIX:
+    1. Cài đặt Java JRE từ java.com
+    2. Hoặc set PATH:
+       - Control Panel → System → Advanced → Environment Variables
+       - Thêm đường dẫn Java vào PATH:
+         C:\Program Files\Java\jre1.8.0_xxx\bin
+
+═══════════════════════════════════════════════════════════════════
+  PHẦN 4: TRIỂN KHAI TRÊN NHIỀU MÁY (MẠNG NỘI BỘ)
+═══════════════════════════════════════════════════════════════════
+
+KIẾN TRÚC ĐỀ XUẤT:
+  1 Server SQL Server + Nhiều Client
+
+BƯỚC 1: Cài đặt Server
+  1. Chọn 1 máy làm server
+  2. Cài SQL Server (Full hoặc Express)
+  3. Tạo database QLNS_CuaHang và QLNS
+  4. Cấu hình:
+     - Enable TCP/IP (port 1433)
+     - Allow remote connections
+     - Tắt firewall cho port 1433 hoặc tạo rule
+
+BƯỚC 2: Cài đặt Client
+  1. Cài Java trên mỗi máy client
+  2. Copy thư mục ứng dụng
+  3. Cấu hình DBConnection.java:
+     SERVER = "192.168.1.100"  ← IP của máy server
+  4. Build lại và chạy
+
+BƯỚC 3: Kiểm tra kết nối
+  Trên máy client, thử ping:
+    ping 192.168.1.100
+  
+  Test kết nối SQL:
+    telnet 192.168.1.100 1433
+
+═══════════════════════════════════════════════════════════════════
+  PHẦN 5: GỢI Ý NÂNG CAO
+═══════════════════════════════════════════════════════════════════
+
+1. TẠO FILE CẤU HÌNH NGOÀI
+   → Đọc connection string từ file db.properties
+   → Không cần rebuild khi thay đổi cấu hình
+
+2. TẠO INSTALLER
+   → Dùng Inno Setup hoặc Launch4j
+   → Tạo file .exe chuyên nghiệp
+   → Tự động cài đặt Java nếu thiếu
+
+3. TẠO SHORTCUT DESKTOP
+   Tạo file .vbs:
+   ---
+   Set oWS = WScript.CreateObject("WScript.Shell")
+   sLinkFile = "C:\Users\Public\Desktop\QuanLyNhanSu.lnk"
+   Set oLink = oWS.CreateShortcut(sLinkFile)
+   oLink.TargetPath = "C:\Program Files\QuanLyNhanSu\run.bat"
+   oLink.WorkingDirectory = "C:\Program Files\QuanLyNhanSu"
+   oLink.IconLocation = "C:\Program Files\QuanLyNhanSu\icon.ico"
+   oLink.Save
+   ---
+
+4. AUTO-UPDATE
+   → Tạo module kiểm tra phiên bản mới
+   → Tự động tải và cài đặt update
+
+═══════════════════════════════════════════════════════════════════
+  HỖ TRỢ
+═══════════════════════════════════════════════════════════════════
+
+Nếu gặp vấn đề, kiểm tra:
+  1. Java đã cài đặt chưa: java -version
+  2. SQL Server đang chạy chưa: services.msc
+  3. Database đã tạo chưa: SSMS
+  4. Cấu trúc thư mục có đúng không
+  5. File log (nếu có)
+
+═══════════════════════════════════════════════════════════════════
